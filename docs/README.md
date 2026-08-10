@@ -7,6 +7,7 @@
 | 文档 | 说明 |
 |------|------|
 | [项目文档](./项目文档.md) | 架构、目录结构、技术栈、启动方式、核心业务流程 |
+| [GitHub 维护手册](./github-maintenance.md) | 克隆推送、密钥保护、大文件限制、常见拒收处理 |
 | [API 参考](./api.md) | REST 与 SignalR 接口清单 |
 | [知识库 RAG](./knowledge-rag.md) | 知识库问答启动依赖、格式与 API |
 | [知识库对齐水跃中枢路线图](./knowledge-shuiyue-roadmap.md) | 挂现有 Knowledge：P1 图谱 / P2 OCR 演进 |
