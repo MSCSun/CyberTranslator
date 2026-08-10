@@ -1,0 +1,98 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Cursor local agent state; keep project skills
+.cursor/*
+!.cursor/skills/
+!.cursor/skills/**
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+!**/.env.example
+**/appsettings.Development.json
+**/appsettings.*.local.json
+**/secrets.json
+
+# Node / frontend
+node_modules/
+dist/
+dist-ssr/
+apps/desktop/dist/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# .NET build outputs
+**/bin/
+**/obj/
+**/out/
+**/_build*/
+**/build-check*/
+**/build-graph*/
+apps/server/_build_*/
+
+# Bundled third-party binaries / large toolchains (install locally)
+tools/ffmpeg/
+tools/**/bin/
+tools/**/obj/
+
+# Runtime / local data
+storage/
+**/storage/
+output/
+.tmp/
+tmp-*/
+tmp-*.sql
+tmp-*.py
+tmp-knowledge-extract/
+结果地址/
+
+# Logs & caches
+*.log
+logs/
+.cache/
+coverage/
+*.coverage
+TestResults/
+
+# Local scratch / tokens (never commit)
+_drama_token.txt
+_sanguo_ids.txt
+_sanguo_script.json
+_seed_sanguo.sql
+_grok_proxy.jpg
+*.token
+*.pem
+*.pfx
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Archives
+*.zip
+*.7z
+*.rar
+*.iso
+
+# Large local docs / decks (GitHub limit 100MB)
+docs/资料/
+*.pptx
+*.ppt
+*.pdf
+!docs/**/*.md

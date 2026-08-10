@@ -1,0 +1,12 @@
+global using CyberTranslator.Business.Knowledge.Abstractions;
+global using CyberTranslator.Business.Knowledge.Models;
+global using CyberTranslator.Business.Knowledge.Options;
+global using CyberTranslator.Core.Llm;
+global using CyberTranslator.Core.Media;
+global using CyberTranslator.Core.Options;
+global using CyberTranslator.Infrastructure.Abstractions;
+global using CyberTranslator.Infrastructure.Entities;
+global using Microsoft.AspNetCore.Http;
+global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Hosting;
+global using Microsoft.Extensions.Logging;

@@ -1,0 +1,21 @@
+{
+  "Smtp": {
+    "Enabled": true,
+    "Host": "smtp.qq.com",
+    "Port": 587,
+    "UseSsl": true,
+    "UserName": "your-email@qq.com",
+    "Password": "your-smtp-auth-code",
+    "FromAddress": "your-email@qq.com",
+    "FromDisplayName": "PeaceTalk"
+  },
+  "Qdrant": {
+    "Enabled": true
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}

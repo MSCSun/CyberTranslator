@@ -1,0 +1,8 @@
+{
+  "cursorHome": "D:\\cursor3.5",
+  "relayExe": "D:\\cursor-windows\\版本3\\续杯工具.exe",
+  "outputRoot": "D:\\cursor-jobs",
+  "model": "composer-2.5",
+  "pythonPath": "python",
+  "note": "Copy to config.local.json if needed. Put CURSOR_API_KEY in environment, not in git."
+}

@@ -1,0 +1,88 @@
+{
+  "baseUrl": "https://zuozhe.qimao.com",
+  "worksListPath": "/front/index",
+  "worksListFallbackPaths": [
+    "/front/index/",
+    "/"
+  ],
+  "longNovel": {
+    "openBookByName": true,
+    "preferWorksListFirst": true,
+    "bookChapterListPathTemplates": [],
+    "bookChapterListPathTemplate": null,
+    "bookDetailPathTemplate": null,
+    "newChapterPathTemplate": "/front/book-upload?id={bookId}",
+    "editorUrlPatterns": ["book-upload"],
+    "editorPageWaitMs": 6000,
+    "titlePlaceholderPatterns": ["章节标题", "请输入章节", "章名", "标题", "请输入"],
+    "newChapterButtonText": [
+      "写新章节",
+      "新建章节",
+      "添加章节",
+      "写章节",
+      "新增章节",
+      "创建章节",
+      "写新章",
+      "新建章"
+    ],
+    "titleInputSelectors": [
+      "input[placeholder*='章节标题']",
+      "input[placeholder*='请输入章节']",
+      "input[placeholder*='章节']",
+      "input[placeholder*='标题']",
+      "input[placeholder*='章名']",
+      "input[placeholder*='请输入']",
+      "textarea[placeholder*='标题']",
+      ".book-upload input[type='text']",
+      "[class*='upload'] input[type='text']",
+      "[class*='chapter'] input",
+      "[class*='title'] input",
+      ".chapter-title input",
+      "input[name='title']",
+      "input[name='chapter_title']",
+      "input[name='chapterTitle']"
+    ],
+    "contentEditorSelectors": [
+      "[contenteditable='true']",
+      ".ql-editor",
+      ".w-e-text",
+      ".w-e-text-container [contenteditable='true']",
+      ".editor-content",
+      ".ProseMirror",
+      "[class*='editor'] [contenteditable='true']",
+      "[class*='content'] [contenteditable='true']",
+      "textarea[placeholder*='正文']",
+      "textarea[placeholder*='内容']",
+      "textarea[placeholder*='章节']",
+      "iframe >> [contenteditable='true']",
+      "iframe >> .ql-editor",
+      "iframe >> textarea"
+    ],
+    "saveDraftButtonText": ["存草稿", "保存草稿", "暂存", "保存为草稿", "存为草稿"],
+    "successText": ["保存成功", "草稿保存成功", "已保存", "暂存成功"]
+  },
+  "shortStory": {
+    "editorPathTemplate": "/front/page/editor/{storyId}",
+    "editorUrlPatterns": ["editor", "edit", "draft"],
+    "titleInputSelectors": [
+      "input[placeholder*='标题']",
+      "textarea[placeholder*='标题']",
+      "input[name='title']"
+    ],
+    "contentEditorSelectors": [
+      "[contenteditable='true']",
+      ".ql-editor",
+      "textarea[placeholder*='正文']"
+    ],
+    "saveDraftButtonText": ["存草稿", "保存草稿", "暂存", "保存为草稿"],
+    "successText": ["保存成功", "草稿保存成功", "已保存"]
+  },
+  "timeouts": {
+    "navigationMs": 60000,
+    "actionMs": 30000,
+    "afterSaveMs": 8000
+  },
+  "indexPageWaitMs": 3500,
+  "editorPageWaitMs": 6000,
+  "slowMoMs": 80
+}

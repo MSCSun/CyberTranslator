@@ -1,0 +1,217 @@
+CREATE DATABASE CyberTranslator;
+GO
+
+USE CyberTranslator;
+GO
+
+CREATE TABLE [User] (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    Email NVARCHAR(256) NOT NULL UNIQUE,
+    PasswordHash NVARCHAR(512) NOT NULL,
+    NickName NVARCHAR(100) NULL,
+    AvatarUrl NVARCHAR(500) NULL,
+    Role NVARCHAR(50) NOT NULL DEFAULT 'User',
+    Status INT NOT NULL DEFAULT 1,
+    EmailVerified BIT NOT NULL DEFAULT 0,
+    CreatedAt DATETIME2 NOT NULL,
+    UpdatedAt DATETIME2 NULL,
+    LastLoginAt DATETIME2 NULL
+);
+
+CREATE TABLE EmailVerification (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    Email NVARCHAR(256) NOT NULL,
+    Code NVARCHAR(20) NOT NULL,
+    Purpose NVARCHAR(50) NOT NULL,
+    ExpireTime DATETIME2 NOT NULL,
+    IsUsed BIT NOT NULL DEFAULT 0,
+    CreatedAt DATETIME2 NOT NULL
+);
+
+CREATE TABLE RefreshToken (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    UserId UNIQUEIDENTIFIER NOT NULL,
+    TokenHash NVARCHAR(512) NOT NULL,
+    ExpireTime DATETIME2 NOT NULL,
+    RevokedAt DATETIME2 NULL,
+    CreatedAt DATETIME2 NOT NULL
+);
+
+CREATE TABLE UserPreference (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    UserId UNIQUEIDENTIFIER NOT NULL,
+    DefaultSourceLang NVARCHAR(20) NULL,
+    DefaultTargetLang NVARCHAR(20) NULL,
+    SpeechRate FLOAT NOT NULL DEFAULT 1.0,
+    VoiceName NVARCHAR(100) NULL,
+    DefaultModelName NVARCHAR(100) NULL,
+    Theme NVARCHAR(50) NOT NULL DEFAULT 'cyberpunk',
+    AutoPlayTranslatedAudio BIT NOT NULL DEFAULT 1,
+    EnableDesktopNotification BIT NOT NULL DEFAULT 1
+);
+
+CREATE TABLE TranslationRecord (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    UserId UNIQUEIDENTIFIER NOT NULL,
+    SourceText NVARCHAR(MAX) NOT NULL,
+    TranslatedText NVARCHAR(MAX) NOT NULL,
+    CorrectedText NVARCHAR(MAX) NULL,
+    SourceLang NVARCHAR(20) NOT NULL,
+    TargetLang NVARCHAR(20) NOT NULL,
+    AudioFilePath NVARCHAR(500) NULL,
+    TranslatedAudioPath NVARCHAR(500) NULL,
+    ModelName NVARCHAR(100) NOT NULL,
+    QualityScore FLOAT NULL,
+    VectorId NVARCHAR(100) NULL,
+    IsFavorite BIT NOT NULL DEFAULT 0,
+    CreatedAt DATETIME2 NOT NULL
+);
+
+CREATE TABLE CommonPhrase (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    UserId UNIQUEIDENTIFIER NOT NULL,
+    SourceText NVARCHAR(MAX) NOT NULL,
+    TranslatedText NVARCHAR(MAX) NULL,
+    SourceLang NVARCHAR(20) NOT NULL,
+    TargetLang NVARCHAR(20) NOT NULL,
+    Tags NVARCHAR(500) NULL,
+    CreatedAt DATETIME2 NOT NULL,
+    UpdatedAt DATETIME2 NULL
+);
+
+CREATE TABLE TranslationFeedback (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    UserId UNIQUEIDENTIFIER NOT NULL,
+    TranslationRecordId UNIQUEIDENTIFIER NOT NULL,
+    OriginalText NVARCHAR(MAX) NOT NULL,
+    CorrectedText NVARCHAR(MAX) NOT NULL,
+    Rating INT NULL,
+    Comment NVARCHAR(1000) NULL,
+    CreatedAt DATETIME2 NOT NULL
+);
+
+CREATE TABLE Novel (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    UserId UNIQUEIDENTIFIER NOT NULL,
+    Title NVARCHAR(200) NOT NULL,
+    Genre NVARCHAR(50) NULL,
+    UserDescription NVARCHAR(MAX) NULL,
+    ReferenceFileName NVARCHAR(500) NULL,
+    ReferenceFileHash NVARCHAR(64) NULL,
+    OutlineFilePath NVARCHAR(500) NULL,
+    SkillFilePath NVARCHAR(500) NULL,
+    Status INT NOT NULL DEFAULT 0,
+    CoverImageUrl NVARCHAR(500) NULL,
+    CreatedAt DATETIME2 NOT NULL,
+    UpdatedAt DATETIME2 NULL,
+    PublishedAt DATETIME2 NULL
+);
+
+CREATE TABLE NovelCharacter (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    NovelId UNIQUEIDENTIFIER NOT NULL,
+    Name NVARCHAR(100) NOT NULL,
+    Alias NVARCHAR(100) NULL,
+    Role NVARCHAR(50) NULL,
+    Description NVARCHAR(MAX) NULL,
+    Personality NVARCHAR(MAX) NULL,
+    Backstory NVARCHAR(MAX) NULL,
+    Appearance NVARCHAR(MAX) NULL,
+    Goal NVARCHAR(MAX) NULL,
+    SortOrder INT NOT NULL DEFAULT 0,
+    CreatedAt DATETIME2 NOT NULL
+);
+
+CREATE TABLE NovelCharacterRelation (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    NovelId UNIQUEIDENTIFIER NOT NULL,
+    CharacterAId UNIQUEIDENTIFIER NOT NULL,
+    CharacterBId UNIQUEIDENTIFIER NOT NULL,
+    RelationType NVARCHAR(50) NULL,
+    Description NVARCHAR(500) NULL,
+    Strength FLOAT NOT NULL DEFAULT 0.5,
+    CreatedAt DATETIME2 NOT NULL
+);
+
+CREATE TABLE NovelChapter (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    NovelId UNIQUEIDENTIFIER NOT NULL,
+    ChapterNumber INT NOT NULL,
+    Title NVARCHAR(200) NULL,
+    Description NVARCHAR(MAX) NULL,
+    Status INT NOT NULL DEFAULT 0,
+    SortOrder INT NOT NULL DEFAULT 0,
+    CreatedAt DATETIME2 NOT NULL,
+    GeneratedAt DATETIME2 NULL
+);
+
+CREATE TABLE NovelContent (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    NovelId UNIQUEIDENTIFIER NOT NULL,
+    ChapterId UNIQUEIDENTIFIER NOT NULL,
+    Content NVARCHAR(MAX) NULL,
+    TokenCount INT NULL,
+    AiModel NVARCHAR(100) NULL,
+    CreatedAt DATETIME2 NOT NULL,
+    UpdatedAt DATETIME2 NULL
+);
+
+CREATE TABLE AuditLog (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    UserId UNIQUEIDENTIFIER NULL,
+    Action NVARCHAR(100) NOT NULL,
+    ResourceType NVARCHAR(100) NULL,
+    ResourceId NVARCHAR(100) NULL,
+    IpAddress NVARCHAR(100) NULL,
+    UserAgent NVARCHAR(500) NULL,
+    Detail NVARCHAR(MAX) NULL,
+    CreatedAt DATETIME2 NOT NULL
+);
+
+CREATE TABLE ModelUsageLog (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    UserId UNIQUEIDENTIFIER NULL,
+    ModelName NVARCHAR(100) NOT NULL,
+    RequestType NVARCHAR(50) NOT NULL,
+    PromptTokens INT NULL,
+    CompletionTokens INT NULL,
+    DurationMs INT NULL,
+    Success BIT NOT NULL,
+    ErrorMessage NVARCHAR(MAX) NULL,
+    CreatedAt DATETIME2 NOT NULL
+);
+
+-- ─── 远程模型供应商配置 ───────────────────────────────────────
+
+CREATE TABLE ModelProvider (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    UserId UNIQUEIDENTIFIER NOT NULL,
+    ProviderName NVARCHAR(50) NOT NULL,
+    ApiBaseUrl NVARCHAR(300) NOT NULL,
+    ApiKey NVARCHAR(500) NULL,
+    ModelName NVARCHAR(100) NOT NULL,
+    Purpose NVARCHAR(30) NOT NULL DEFAULT 'Writing',
+    IsEnabled BIT NOT NULL DEFAULT 1,
+    Priority INT NOT NULL DEFAULT 0,
+    MaxConcurrency INT NOT NULL DEFAULT 1,
+    TimeoutSeconds INT NOT NULL DEFAULT 120,
+    EnableThinking BIT NOT NULL DEFAULT 0,
+    ReasoningEffort NVARCHAR(20) NULL,
+    CreatedAt DATETIME2 NOT NULL,
+    UpdatedAt DATETIME2 NULL
+);
+
+CREATE TABLE ModelRequestLog (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    ProviderId UNIQUEIDENTIFIER NOT NULL,
+    NovelId UNIQUEIDENTIFIER NULL,
+    CallType NVARCHAR(80) NOT NULL,
+    PromptPreview NVARCHAR(MAX) NULL,
+    ResponsePreview NVARCHAR(MAX) NULL,
+    TokensIn INT NOT NULL DEFAULT 0,
+    TokensOut INT NOT NULL DEFAULT 0,
+    Success BIT NOT NULL DEFAULT 0,
+    ErrorMessage NVARCHAR(2000) NULL,
+    DurationMs INT NOT NULL DEFAULT 0,
+    CreatedAt DATETIME2 NOT NULL
+);

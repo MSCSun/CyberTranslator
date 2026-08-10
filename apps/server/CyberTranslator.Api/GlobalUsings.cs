@@ -1,0 +1,11 @@
+global using CyberTranslator.Core.Llm;
+global using CyberTranslator.Core.Media;
+global using CyberTranslator.Core.Models;
+global using CyberTranslator.Core.Options;
+global using CyberTranslator.Core.Persistence;
+global using CyberTranslator.Infrastructure.Abstractions;
+global using CyberTranslator.Infrastructure.Entities;
+global using CyberTranslator.Infrastructure.Persistence;
+global using CyberTranslator.Business.Knowledge.Abstractions;
+global using CyberTranslator.Business.Knowledge.Models;
+global using CyberTranslator.Business.Knowledge.Options;

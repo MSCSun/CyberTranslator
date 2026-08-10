@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.2.0" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.11.72" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.13" />
+    <PackageReference Include="PdfPig" Version="0.1.9" />
+    <PackageReference Include="SqlSugarCore" Version="5.1.4.214" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="config\sensitive-words.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\CyberTranslator.Core\CyberTranslator.Core.csproj" />
+    <ProjectReference Include="..\src\CyberTranslator.Common\CyberTranslator.Common.csproj" />
+    <ProjectReference Include="..\src\CyberTranslator.Infrastructure\CyberTranslator.Infrastructure.csproj" />
+    <ProjectReference Include="..\src\CyberTranslator.Business.Knowledge\CyberTranslator.Business.Knowledge.csproj" />
+    <ProjectReference Include="..\src\CyberTranslator.Business.Auth\CyberTranslator.Business.Auth.csproj" />
+  </ItemGroup>
+
+</Project>

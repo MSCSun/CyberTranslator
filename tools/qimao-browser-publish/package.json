@@ -1,0 +1,16 @@
+{
+  "name": "qimao-browser-publish",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright 将本站章节正文填入七猫作家中心并保存草稿",
+  "scripts": {
+    "login": "node scripts/login.mjs",
+    "publish": "node scripts/publish.mjs",
+    "edge:debug": "node scripts/edge-debug.mjs",
+    "codegen": "playwright codegen --browser=msedge https://zuozhe.qimao.com"
+  },
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}
